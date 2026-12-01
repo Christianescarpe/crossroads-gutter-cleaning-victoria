@@ -3,62 +3,95 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { HelpCircle, ChevronRight } from 'lucide-react';
 import pagesData from '@/data/pages.json';
-import { extractH1, stripH1, cleanSeoTitle } from '@/lib/data';
+import { extractH1, cleanSeoTitle } from '@/lib/data';
+import { buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 import BlueEstimateSection from '@/components/service/BlueEstimateSection';
 import FaqAccordion from '@/components/faq/FaqAccordion';
 
 const faqData = pagesData.find(p => p.url === '/faq')!;
+const faqTitle = cleanSeoTitle(faqData.seoTitle);
 
-export const metadata: Metadata = {
-  title: cleanSeoTitle(faqData.seoTitle),
+export const metadata: Metadata = buildPageMetadata({
+  title: faqTitle,
   description: faqData.metaDescription,
-  keywords: faqData.focusKeywords ? faqData.focusKeywords.split(';').map(k => k.trim()) : [],
-  openGraph: {
-    title: cleanSeoTitle(faqData.seoTitle),
-    description: faqData.metaDescription,
-    url: 'https://crossroadsguttercleaningvictoria.com/faq'
-  }
-};
+  path: '/faq',
+  keywords: faqData.focusKeywords
+    ? faqData.focusKeywords.split(';').map(k => k.trim())
+    : [],
+});
+
+// Per current Google Search guidelines (Aug 2023+), FAQPage rich results are restricted to
+// authoritative government and health sites. We use WebPage + BreadcrumbList schema here.
+const faqJsonLd = buildWebPageSchema({
+  title: faqTitle,
+  description: faqData.metaDescription,
+  path: '/faq',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'FAQ', path: '/faq' },
+  ],
+});
 
 export default function FAQPage() {
-  const h1Text = extractH1(faqData.contentHtml, 'Frequently Asked Gutter Cleaning Questions in Victoria, TX');
-  const cleanedContent = stripH1(faqData.contentHtml);
+  const h1Text = extractH1(
+    faqData.contentHtml,
+    'Frequently Asked Gutter Cleaning Questions in Victoria, TX'
+  );
 
-  // Parse questions from HTML content
   const faqs = [
     {
-      q: 'How often should gutters be cleaned in Victoria?',
-      a: 'For most homes in Victoria, we recommend cleaning gutters at least twice per year. The first essential cleaning occurs in late spring after live oaks drop their pollen catkins, and the second takes place in late autumn following pecan leaf and husk shedding. Homes surrounded by heavy tree cover or positioned beneath dense canopies benefit from quarterly checkups.'
+      q: 'How often should gutters be cleaned in Victoria, TX?',
+      a: 'For most homes in Victoria, we recommend cleaning gutters at least twice per year: once in late spring (April–May) after live oaks drop fibrous pollen catkins, and again in late autumn (November–December) after pecan leaf and husk drop. Homes beneath heavy overhanging tree canopies benefit from quarterly service.',
     },
     {
       q: 'What happens if I neglect my gutters in South Texas?',
-      a: 'Neglected gutters accumulate heavy organic compost and roofing granules. During torrential Gulf Coast storms, obstructed gutters overflow, pouring hundreds of gallons of water directly against foundation footings. In Victoria’s reactive clay soils, localized water pooling causes foundation shifting, drywall cracking, and masonry separation.'
+      a: 'Neglected gutters accumulate heavy organic compost and shingle granules. During Gulf Coast downpours, obstructed gutters overflow and dump hundreds of gallons of water directly beside your slab foundation. In Victoria’s expansive clay ("black gumbo") soil, localized saturation causes uneven soil swelling, slab movement, fascia wood rot, and pest breeding.',
     },
     {
-      q: 'Do you clear the downspouts as part of the cleaning?',
-      a: 'Yes, every complete gutter cleaning service includes full downspout clearing and flow testing. We manually clear drop outlets, use mechanical augers or snakes to break through compacted plugs in elbows, and flush vertical runs with high-flow water to confirm rapid drainage away from your slab.'
+      q: 'Do you clear the downspouts as part of every gutter cleaning?',
+      a: 'Yes. Every complete gutter cleaning service includes downspout clearing and water flow testing. We clear drop outlets by hand, auger stubborn elbow plugs, and flush vertical leaders to verify unobstructed discharge away from your foundation.',
     },
     {
-      q: 'Do I need gutter guards if I clean my gutters regularly?',
-      a: 'Gutter guards significantly decrease the volume of leaves, twigs, and nesting materials entering your troughs. High-quality stainless steel micro-mesh guards keep out fine oak tassels while admitting intense tropical rain. However, guards are not completely maintenance-free and require occasional surface rinsing.'
+      q: 'Can you unclog underground downspout drainage lines?',
+      a: 'Yes, we snake and flush downspout connections leading into subterranean drain pipes to dislodge accumulated silt, leaves, and minor obstructions.',
     },
     {
-      q: 'Are your technicians insured and ladder-safe?',
-      a: 'Yes, Crossroads Gutter Cleaning Victoria carries comprehensive general liability insurance. Our technicians are trained in ladder safety, use ladder standoff stabilizers that protect your gutters and fascia from denting, and adhere to OSHA safety standards on every job.'
+      q: 'Do I still need maintenance if I have gutter guards installed?',
+      a: 'High-quality stainless-steel micro-mesh gutter guards dramatically reduce interior leaf and twig clogs, especially under oak and pecan trees. However, fine pollen dust and shingle grit can gradually coat screen pores, so periodic surface brushing and rinsing keeps water intake at full capacity.',
     },
     {
-      q: 'How do you clean gutters without making a mess on the ground?',
-      a: 'We scoop debris by hand directly into collection containers rather than using leaf blowers or high-pressure wands that splatter mud across your siding, windows, and gardens. After clearing the channels, we conduct a meticulous ground cleanup and bag all debris for haul-away.'
-    }
+      q: 'How do you clean gutters without splattering mud on siding and landscaping?',
+      a: 'Rather than blasting wet muck across your exterior walls and flowerbeds with leaf blowers or high-pressure wands, our technicians scoop debris by hand directly into collection buckets, flush the clean channels with controlled water flow, and bag all debris for ground-level cleanup.',
+    },
+    {
+      q: 'Do you inspect gutter pitch, seams, and brackets during cleanouts?',
+      a: 'Every visit includes a visual check of gutter slope (approximately 1/4 inch fall per 10 feet), mitered corner seals, and fascia hanger tightness so you know right away if any loose brackets or leaking seams need repair.',
+    },
+    {
+      q: 'Which towns near Victoria do you serve?',
+      a: 'From Victoria, TX, we serve homeowners and commercial property managers across Victoria County and the Golden Crescent, including Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and Hallettsville.',
+    },
   ];
 
   return (
     <div className="bg-white">
-      {/* Top Banner with exact H1 from sheet */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+
+      {/* Top Banner with exact H1 */}
       <section className="bg-[#081C38] text-white py-16 lg:py-20 relative overflow-hidden text-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav className="flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider">
-            <Link href="/" className="hover:text-white transition">Home</Link>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider"
+          >
+            <Link href="/" className="hover:text-white transition">
+              Home
+            </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
             <span className="text-yellow-400 font-bold">FAQ</span>
           </nav>
@@ -75,23 +108,41 @@ export default function FAQPage() {
         </div>
       </section>
 
-      {/* Accordion Section */}
+      {/* Crawl-friendly Accordion Section (all answers present in SSR DOM) */}
       <section className="py-16 lg:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#081C38] mb-8">
+          Common Homeowner &amp; Commercial Gutter Questions
+        </h2>
         <FaqAccordion faqs={faqs} />
-      </section>
 
-      {/* Blue Estimate Form Section */}
-      <BlueEstimateSection defaultService="Gutter Cleaning" />
-
-      {/* Full Sheet Content without duplicate H1 */}
-      <section className="py-16 bg-gray-50 border-t border-gray-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            className="prose-custom"
-            dangerouslySetInnerHTML={{ __html: cleanedContent }}
-          />
+        {/* Helpful Resources & Internal Links */}
+        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F4F7FC] border border-gray-200 prose-custom">
+          <h2 className="!mt-0">Additional Roof Drainage Resources</h2>
+          <p>
+            Explore our complete{' '}
+            <Link href="/gutter-cleaning">professional gutter cleaning services</Link>,{' '}
+            <Link href="/downspout-cleaning">downspout snaking and flushing</Link>,{' '}
+            <Link href="/gutter-repair">gutter bracket and seam repair</Link>, or read seasonal guides on our{' '}
+            <Link href="/blog">Victoria gutter maintenance blog</Link>. To speak directly with a specialist, visit our{' '}
+            <Link href="/contact">contact page</Link> or call{' '}
+            <a href="tel:+13615791699">+13615791699</a>.
+          </p>
+          <p className="!mb-0">
+            For federal stormwater best practices, review the{' '}
+            <a
+              href="https://www.epa.gov/soakuptherain"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              U.S. Environmental Protection Agency Soak Up the Rain program
+            </a>{' '}
+            on managing residential roof runoff and preventing soil erosion.
+          </p>
         </div>
       </section>
+
+      {/* Blue Estimate Callout */}
+      <BlueEstimateSection defaultService="Gutter Cleaning" />
     </div>
   );
 }

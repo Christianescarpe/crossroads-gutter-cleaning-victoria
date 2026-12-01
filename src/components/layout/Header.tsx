@@ -4,8 +4,10 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, PhoneCall, ShieldCheck } from 'lucide-react';
-import { SERVICE_URLS, LOCATION_URLS } from '@/lib/data';
-import pagesData from '@/data/pages.json';
+import { NAV_SERVICES, NAV_LOCATIONS } from '@/lib/nav';
+
+const SERVICE_URL_SET = new Set(NAV_SERVICES.map(s => s.url));
+const LOCATION_URL_SET = new Set(NAV_LOCATIONS.map(l => l.url));
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -13,8 +15,8 @@ export default function Header() {
   const [locationsDropdown, setLocationsDropdown] = useState(false);
   const pathname = usePathname();
 
-  const services = pagesData.filter(p => SERVICE_URLS.includes(p.url));
-  const locations = pagesData.filter(p => LOCATION_URLS.includes(p.url));
+  const services = NAV_SERVICES;
+  const locations = NAV_LOCATIONS;
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all">
@@ -35,8 +37,8 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7">
+          {/* Desktop Navigation — Dropdown links always present in SSR HTML for crawlability */}
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-7">
             <Link
               href="/"
               className={`text-sm font-semibold transition-colors hover:text-[#1363DF] ${
@@ -48,82 +50,93 @@ export default function Header() {
 
             {/* Services Dropdown */}
             <div
-              className="relative"
+              className="relative group"
               onMouseEnter={() => setServicesDropdown(true)}
               onMouseLeave={() => setServicesDropdown(false)}
             >
-              <button
+              <Link
+                href="/gutter-cleaning"
+                aria-expanded={servicesDropdown}
                 className={`flex items-center gap-1 text-sm font-semibold transition-colors hover:text-[#1363DF] py-2 ${
-                  SERVICE_URLS.includes(pathname) ? 'text-[#1363DF]' : 'text-gray-700'
+                  SERVICE_URL_SET.has(pathname) ? 'text-[#1363DF]' : 'text-gray-700'
                 }`}
               >
                 Services
-                <ChevronDown className="w-4 h-4 transition-transform duration-200" />
-              </button>
+                <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
+              </Link>
 
-              {servicesDropdown && (
-                <div className="absolute top-full left-0 w-72 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 grid grid-cols-1 gap-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-1.5 text-xs font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100 mb-1">
-                    Gutter & Drainage Services
-                  </div>
-                  <div className="max-h-96 overflow-y-auto pr-1">
-                    {services.map(s => (
-                      <Link
-                        key={s.url}
-                        href={s.url}
-                        className="block px-3 py-2 text-xs font-medium text-gray-700 hover:text-[#1363DF] hover:bg-blue-50 rounded-lg transition"
-                        onClick={() => setServicesDropdown(false)}
-                      >
-                        {s.title}
-                      </Link>
-                    ))}
-                  </div>
+              <div
+                className={`absolute top-full left-0 w-72 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 grid grid-cols-1 gap-1 z-50 transition-all duration-150 ${
+                  servicesDropdown
+                    ? 'visible opacity-100 pointer-events-auto'
+                    : 'invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto'
+                }`}
+              >
+                <div className="px-3 py-1.5 text-xs font-bold text-gray-500 uppercase tracking-wider border-b border-gray-100 mb-1">
+                  Gutter &amp; Drainage Services
                 </div>
-              )}
+                <div className="max-h-96 overflow-y-auto pr-1">
+                  {services.map(s => (
+                    <Link
+                      key={s.url}
+                      href={s.url}
+                      className="block px-3 py-2 text-xs font-medium text-gray-700 hover:text-[#1363DF] hover:bg-blue-50 rounded-lg transition"
+                      onClick={() => setServicesDropdown(false)}
+                    >
+                      {s.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Locations Dropdown */}
             <div
-              className="relative"
+              className="relative group"
               onMouseEnter={() => setLocationsDropdown(true)}
               onMouseLeave={() => setLocationsDropdown(false)}
             >
               <Link
                 href="/areas-we-serve"
+                aria-expanded={locationsDropdown}
                 className={`flex items-center gap-1 text-sm font-semibold transition-colors hover:text-[#1363DF] py-2 ${
-                  pathname === '/areas-we-serve' || LOCATION_URLS.includes(pathname)
+                  pathname === '/areas-we-serve' || LOCATION_URL_SET.has(pathname)
                     ? 'text-[#1363DF]'
                     : 'text-gray-700'
                 }`}
               >
                 Areas We Serve
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" />
               </Link>
 
-              {locationsDropdown && (
-                <div className="absolute top-full left-0 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 grid grid-cols-1 gap-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-1.5 text-xs font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100 mb-1">
-                    Service Areas
-                  </div>
+              <div
+                className={`absolute top-full left-0 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 grid grid-cols-1 gap-1 z-50 transition-all duration-150 ${
+                  locationsDropdown
+                    ? 'visible opacity-100 pointer-events-auto'
+                    : 'invisible opacity-0 pointer-events-none group-hover:visible group-hover:opacity-100 group-hover:pointer-events-auto'
+                }`}
+              >
+                <div className="px-3 py-1.5 text-xs font-bold text-gray-500 uppercase tracking-wider border-b border-gray-100 mb-1">
+                  Service Areas
+                </div>
+                <Link
+                  href="/areas-we-serve"
+                  className="block px-3 py-2 text-xs font-bold text-[#1363DF] hover:bg-blue-50 rounded-lg transition"
+                  onClick={() => setLocationsDropdown(false)}
+                >
+                  View All Locations
+                </Link>
+                {locations.map(loc => (
                   <Link
-                    href="/areas-we-serve"
-                    className="block px-3 py-2 text-xs font-bold text-[#1363DF] hover:bg-blue-50 rounded-lg transition"
+                    key={loc.url}
+                    href={loc.url}
+                    className="block px-3 py-2 text-xs font-medium text-gray-700 hover:text-[#1363DF] hover:bg-blue-50 rounded-lg transition"
                     onClick={() => setLocationsDropdown(false)}
                   >
-                    View All Locations
+                    {loc.title}, TX
                   </Link>
-                  {locations.map(loc => (
-                    <Link
-                      key={loc.url}
-                      href={loc.url}
-                      className="block px-3 py-2 text-xs font-medium text-gray-700 hover:text-[#1363DF] hover:bg-blue-50 rounded-lg transition"
-                      onClick={() => setLocationsDropdown(false)}
-                    >
-                      {loc.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
+                ))}
+              </div>
             </div>
 
             <Link
@@ -169,15 +182,17 @@ export default function Header() {
           <div className="flex lg:hidden items-center gap-2">
             <a
               href="tel:+13615791699"
-              className="p-2 rounded-lg bg-blue-50 text-[#1363DF]"
-              aria-label="Call Now"
+              className="p-2.5 rounded-lg bg-blue-50 text-[#1363DF]"
+              aria-label="Call Crossroads Gutter Cleaning Victoria at +13615791699"
             >
               <PhoneCall className="w-5 h-5" />
             </a>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100"
-              aria-label="Toggle Menu"
+              aria-expanded={mobileMenuOpen}
+              className="p-2.5 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100"
+              aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -197,13 +212,15 @@ export default function Header() {
           </Link>
 
           <div>
-            <div className="text-xs font-bold text-gray-400 uppercase tracking-wider py-1">Services</div>
+            <div className="text-xs font-bold text-gray-500 uppercase tracking-wider py-1">
+              Services
+            </div>
             <div className="grid grid-cols-1 pl-2 gap-1 py-1">
               {services.map(s => (
                 <Link
                   key={s.url}
                   href={s.url}
-                  className="py-1.5 text-sm text-gray-600 hover:text-[#1363DF]"
+                  className="py-1.5 text-sm text-gray-700 hover:text-[#1363DF]"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {s.title}
@@ -213,7 +230,9 @@ export default function Header() {
           </div>
 
           <div>
-            <div className="text-xs font-bold text-gray-400 uppercase tracking-wider py-1">Areas We Serve</div>
+            <div className="text-xs font-bold text-gray-500 uppercase tracking-wider py-1">
+              Areas We Serve
+            </div>
             <div className="grid grid-cols-2 pl-2 gap-1 py-1">
               <Link
                 href="/areas-we-serve"
@@ -226,10 +245,10 @@ export default function Header() {
                 <Link
                   key={loc.url}
                   href={loc.url}
-                  className="py-1.5 text-sm text-gray-600 hover:text-[#1363DF]"
+                  className="py-1.5 text-sm text-gray-700 hover:text-[#1363DF]"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  {loc.title}
+                  {loc.title}, TX
                 </Link>
               ))}
             </div>

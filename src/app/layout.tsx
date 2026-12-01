@@ -3,60 +3,75 @@ import "./globals.css";
 import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import {
+  SITE_URL,
+  BUSINESS_NAME,
+  buildOrganizationAndWebsiteSchema,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://crossroadsguttercleaningvictoria.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Gutter Cleaning Victoria TX",
-    template: "%s"
+    template: "%s",
   },
   description:
-    "Reliable gutter cleaning Victoria TX homeowners trust. Insured local crews, downspout clearing & fast estimates. Call Crossroads Gutter Cleaning at +13615791699.",
+    "Professional gutter cleaning in Victoria, TX. Hand debris removal, downspout clearing, and prompt phone estimates from Crossroads Gutter Cleaning Victoria at +13615791699.",
   keywords: [
-    "gutter cleaning Victoria TX",
     "gutter cleaning Victoria",
+    "gutter cleaning Victoria TX",
     "gutter cleaners Victoria TX",
-    "gutter cleaning service Victoria TX",
-    "Crossroads gutter cleaning"
+    "gutter cleaning services Victoria",
+    "professional gutter cleaning Victoria",
+    "residential gutter cleaning Victoria TX",
+    "commercial gutter cleaning Victoria TX",
+    "gutter maintenance Victoria TX",
   ],
-  authors: [{ name: "Crossroads Gutter Cleaning Victoria" }],
+  authors: [{ name: BUSINESS_NAME, url: SITE_URL }],
+  creator: BUSINESS_NAME,
+  publisher: BUSINESS_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Crossroads Gutter Cleaning Victoria"
+    url: SITE_URL,
+    siteName: BUSINESS_NAME,
+    images: [
+      {
+        url: `${SITE_URL}/images/man-on-ladder-cleaning-gutters-of-a-suburban-house.webp`,
+        width: 1200,
+        height: 800,
+        alt: "Professional gutter cleaning service in Victoria, TX",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gutter Cleaning Victoria TX",
+    description:
+      "Professional gutter cleaning in Victoria, TX. Hand debris removal, downspout clearing & prompt estimates. Call +13615791699.",
+    images: [
+      `${SITE_URL}/images/man-on-ladder-cleaning-gutters-of-a-suburban-house.webp`,
+    ],
   },
   verification: {
-    google: "f-d4jQMEOBObMxAFfHwLrj3eHarMjBRniLS25HzPhck"
-  }
+    google: "f-d4jQMEOBObMxAFfHwLrj3eHarMjBRniLS25HzPhck",
+  },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "Crossroads Gutter Cleaning Victoria",
-  "telephone": "+13615791699",
-  "url": "https://crossroadsguttercleaningvictoria.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Victoria",
-    "addressRegion": "TX",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 28.834076,
-    "longitude": -96.9759075
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "07:00",
-      "closes": "18:00"
-    }
-  ],
-  "hasMap": "https://maps.app.goo.gl/QkwzsCMjsAGWDP397"
-};
+const siteJsonLd = buildOrganizationAndWebsiteSchema();
 
 export default function RootLayout({
   children,
@@ -66,16 +81,25 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full scroll-smooth">
       <head>
-        <meta name="google-site-verification" content="f-d4jQMEOBObMxAFfHwLrj3eHarMjBRniLS25HzPhck" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-slate-800 antialiased font-sans">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-[#FDB813] focus:text-gray-950 focus:font-bold focus:px-4 focus:py-2 focus:rounded-lg"
+        >
+          Skip to main content
+        </a>
         <TopBar />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -42,7 +42,7 @@ export default function BlueEstimateSection({ defaultService }: { defaultService
                   <div>
                     <span className="text-xs text-blue-200 block">Service Area</span>
                     <span className="text-xs font-semibold">
-                      Victoria, Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and nearby Crossroads areas.
+                      Victoria, Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and Hallettsville, TX.
                     </span>
                   </div>
                 </div>

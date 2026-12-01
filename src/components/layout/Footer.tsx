@@ -2,17 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Clock, ArrowUp, ArrowRight, ShieldCheck } from 'lucide-react';
-import pagesData from '@/data/pages.json';
-import { SERVICE_URLS, LOCATION_URLS } from '@/lib/data';
+import { Phone, MapPin, Clock, ArrowUp, ArrowRight, ShieldCheck } from 'lucide-react';
+import { NAV_SERVICES, NAV_LOCATIONS } from '@/lib/nav';
 
 export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const services = pagesData.filter(p => SERVICE_URLS.includes(p.url)).slice(0, 7);
-  const locations = pagesData.filter(p => LOCATION_URLS.includes(p.url)).slice(0, 6);
+  const services = NAV_SERVICES;
+  const locations = NAV_LOCATIONS;
 
   return (
     <footer className="bg-[#081C38] text-white pt-16 pb-8 border-t border-gray-800">
@@ -29,20 +28,20 @@ export default function Footer() {
                 <span className="block font-bold text-lg leading-tight text-white">
                   Crossroads Gutter Cleaning
                 </span>
-                <span className="text-xs text-blue-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs text-blue-300 uppercase tracking-wider font-semibold">
                   Victoria, Texas
                 </span>
               </div>
             </div>
 
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Your premier local partner for dependable rainwater management and roofline protection throughout Victoria, Texas, and the greater Crossroads area.
+            <p className="text-gray-300 text-sm leading-relaxed">
+              Your local partner for dependable rainwater management, hand gutter cleaning, and roofline protection throughout Victoria, Texas, and the Crossroads region.
             </p>
 
             <div className="space-y-2.5 pt-2">
               <a
                 href="tel:+13615791699"
-                className="flex items-center gap-3 text-sm text-gray-300 hover:text-yellow-400 transition"
+                className="flex items-center gap-3 text-sm text-gray-200 hover:text-yellow-400 transition"
               >
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-yellow-400 shrink-0">
                   <Phone className="w-4 h-4" />
@@ -54,7 +53,7 @@ export default function Footer() {
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-yellow-400 shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <span>Victoria, TX & Surrounding Crossroads Areas</span>
+                <span>Victoria, TX &amp; Surrounding Crossroads Areas</span>
               </div>
 
               <div className="flex items-start gap-3 text-sm text-gray-300">
@@ -66,82 +65,80 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Services */}
+          {/* Col 2: Services (All 14 crawlable links in compact 2-sublist or clean list) */}
           <div>
-            <h4 className="text-base font-bold text-white uppercase tracking-wider mb-5 flex items-center gap-2">
+            <h2 className="text-base font-bold text-white uppercase tracking-wider mb-5 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#1363DF]"></span>
               Our Services
-            </h4>
-            <ul className="space-y-2.5">
+            </h2>
+            <ul className="space-y-2">
               {services.map(s => (
                 <li key={s.url}>
                   <Link
                     href={s.url}
-                    className="text-sm text-gray-400 hover:text-yellow-400 transition-colors flex items-center gap-1.5 group"
+                    className="text-xs sm:text-sm text-gray-300 hover:text-yellow-400 transition-colors flex items-center gap-1.5 group"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 text-gray-600 group-hover:text-yellow-400 group-hover:translate-x-1 transition-all" />
+                    <ArrowRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-yellow-400 group-hover:translate-x-1 transition-all shrink-0" />
                     <span>{s.title}</span>
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/gutter-cleaning"
-                  className="text-xs font-semibold text-blue-400 hover:text-white transition inline-block pt-1"
-                >
-                  View all gutter services &rarr;
-                </Link>
-              </li>
             </ul>
           </div>
 
-          {/* Col 3: Service Areas & Info */}
+          {/* Col 3: All 8 Service Areas & Quick Info */}
           <div>
-            <h4 className="text-base font-bold text-white uppercase tracking-wider mb-5 flex items-center gap-2">
+            <h2 className="text-base font-bold text-white uppercase tracking-wider mb-5 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#1363DF]"></span>
               Areas We Serve
-            </h4>
-            <ul className="space-y-2.5">
+            </h2>
+            <ul className="space-y-2">
               {locations.map(loc => (
                 <li key={loc.url}>
                   <Link
                     href={loc.url}
-                    className="text-sm text-gray-400 hover:text-yellow-400 transition-colors flex items-center gap-1.5 group"
+                    className="text-sm text-gray-300 hover:text-yellow-400 transition-colors flex items-center gap-1.5 group"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 text-gray-600 group-hover:text-yellow-400 group-hover:translate-x-1 transition-all" />
-                    <span>{loc.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-gray-500 group-hover:text-yellow-400 group-hover:translate-x-1 transition-all shrink-0" />
+                    <span>{loc.title}, TX</span>
                   </Link>
                 </li>
               ))}
               <li>
                 <Link
                   href="/areas-we-serve"
-                  className="text-xs font-semibold text-blue-400 hover:text-white transition inline-block pt-1"
+                  className="text-xs font-semibold text-blue-300 hover:text-white transition inline-block pt-1"
                 >
-                  All Crossroads locations &rarr;
+                  All Crossroads service areas &rarr;
                 </Link>
               </li>
             </ul>
 
             <div className="mt-5 pt-4 border-t border-gray-800">
-              <div className="flex flex-wrap gap-2 text-xs">
-                <Link href="/faq" className="text-gray-400 hover:text-white">FAQ</Link>
+              <div className="flex flex-wrap gap-3 text-xs font-medium">
+                <Link href="/faq" className="text-gray-300 hover:text-white">
+                  Gutter FAQ
+                </Link>
                 <span className="text-gray-600">•</span>
-                <Link href="/blog" className="text-gray-400 hover:text-white">Blog</Link>
+                <Link href="/blog" className="text-gray-300 hover:text-white">
+                  Care Blog
+                </Link>
                 <span className="text-gray-600">•</span>
-                <Link href="/contact" className="text-gray-400 hover:text-white">Contact</Link>
+                <Link href="/contact" className="text-gray-300 hover:text-white">
+                  Contact Us
+                </Link>
               </div>
             </div>
           </div>
 
           {/* Col 4: Google Map on Footer */}
           <div className="space-y-4">
-            <h4 className="text-base font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
+            <h2 className="text-base font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-yellow-400"></span>
               Find Us In Victoria, TX
-            </h4>
-            <p className="text-xs text-gray-400">
-              Locally based in Victoria, Texas. Serving the entire Golden Crescent region.
+            </h2>
+            <p className="text-xs text-gray-300">
+              Locally based in Victoria, Texas. Serving Victoria County and the Golden Crescent region.
             </p>
 
             {/* Embedded Google Map */}
@@ -180,25 +177,31 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-300">
           <div>
             © {new Date().getFullYear()} Crossroads Gutter Cleaning Victoria. All Rights Reserved.
           </div>
 
-          <div className="flex items-center gap-6">
-            <Link href="/contact" className="hover:text-white transition">
-              Terms & Conditions
-            </Link>
-            <Link href="/contact" className="hover:text-white transition">
-              Privacy Policy
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <Link href="/gutter-cleaning" className="hover:text-white transition">
+              Services
             </Link>
             <Link href="/areas-we-serve" className="hover:text-white transition">
-              Sitemap
+              Service Areas
+            </Link>
+            <Link href="/faq" className="hover:text-white transition">
+              FAQ
+            </Link>
+            <Link href="/sitemap.xml" className="hover:text-white transition">
+              XML Sitemap
+            </Link>
+            <Link href="/contact" className="hover:text-white transition">
+              Contact
             </Link>
           </div>
 
-          {/* Yellow Scroll To Top button matching Image 1 */}
           <button
+            type="button"
             onClick={scrollToTop}
             className="w-10 h-10 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-gray-900 flex items-center justify-center font-bold shadow-md hover:scale-105 transition-all cursor-pointer"
             aria-label="Scroll to top"

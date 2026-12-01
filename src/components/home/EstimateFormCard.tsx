@@ -38,7 +38,7 @@ export default function EstimateFormCard() {
                 <div>
                   <span className="text-xs text-gray-400 block">Service Area</span>
                   <span className="text-sm font-semibold text-white">
-                    Victoria, Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and nearby Crossroads areas.
+                    Victoria, Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and Hallettsville, TX.
                   </span>
                 </div>
               </div>

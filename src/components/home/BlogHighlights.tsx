@@ -1,26 +1,24 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Calendar, User } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import blogsData from '@/data/blogs.json';
+import { getHeroImageForUrl } from '@/lib/seo';
 
 export default function BlogHighlights() {
   const featuredPosts = [
     {
       blog: blogsData[0],
-      image: '/images/adult-cleaning-leaves-from-gutters-on-a-home.webp',
-      date: 'Gutter Care Guide'
+      badge: 'Gutter Care Guide',
     },
     {
       blog: blogsData[1],
-      image: '/images/gutters-clogged-with-leaves-and-small-branches.webp',
-      date: 'Warning Signs'
+      badge: 'Warning Signs',
     },
     {
       blog: blogsData[2],
-      image: '/images/rainwater-flowing-from-downspout-on-house-roof.webp',
-      date: 'Storm Prep'
-    }
+      badge: 'Storm Prep',
+    },
   ];
 
   return (
@@ -32,7 +30,7 @@ export default function BlogHighlights() {
               From Our Blog
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#081C38] tracking-tight leading-tight">
-              Enjoy Your Premises With Expert Insights
+              Victoria Roof Drainage &amp; Gutter Maintenance Guides
             </h2>
           </div>
           <div>
@@ -40,16 +38,17 @@ export default function BlogHighlights() {
               href="/blog"
               className="inline-flex items-center gap-2 font-bold text-sm text-[#1363DF] hover:text-[#081C38] transition bg-white px-5 py-2.5 rounded-xl shadow-sm border border-gray-200"
             >
-              <span>View All 10 Blog Guides</span>
+              <span>View All 10 Gutter Care Guides</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
 
-        {/* 3 Blog Cards matching Image 1 */}
+        {/* 3 Blog Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {featuredPosts.map((item, idx) => {
             if (!item.blog) return null;
+            const img = getHeroImageForUrl(item.blog.url);
             return (
               <article
                 key={idx}
@@ -58,24 +57,22 @@ export default function BlogHighlights() {
                 <div>
                   <div className="relative h-52 w-full overflow-hidden bg-gray-100">
                     <Image
-                      src={item.image}
-                      alt={item.blog.title}
+                      src={img.src}
+                      alt={img.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-4 left-4 bg-[#1363DF] text-white text-xs font-bold py-1 px-3 rounded-full shadow">
-                      {item.date}
+                      {item.badge}
                     </div>
                   </div>
 
                   <div className="p-6">
                     <h3 className="font-bold text-lg text-[#081C38] group-hover:text-[#1363DF] transition-colors line-clamp-2 mb-3">
-                      <Link href={item.blog.url}>
-                        {item.blog.title}
-                      </Link>
+                      <Link href={item.blog.url}>{item.blog.title}</Link>
                     </h3>
-                    <p className="text-gray-500 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
+                    <p className="text-gray-600 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
                       {item.blog.metaDescription}
                     </p>
                   </div>
@@ -86,8 +83,8 @@ export default function BlogHighlights() {
                     href={item.blog.url}
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#081C38] group-hover:text-[#1363DF] transition"
                   >
-                    <span>Read Full Guide</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span>Read {item.blog.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                 </div>
               </article>

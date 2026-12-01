@@ -1,42 +1,67 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Phone, MapPin, Clock, ArrowRight, ShieldCheck, ChevronRight, Check } from 'lucide-react';
+import { Phone, MapPin, Clock, ChevronRight, Check } from 'lucide-react';
 import pagesData from '@/data/pages.json';
 import { extractH1, stripH1, cleanSeoTitle } from '@/lib/data';
+import { buildPageMetadata, buildWebPageSchema } from '@/lib/seo';
 
 const contactData = pagesData.find(p => p.url === '/contact')!;
+const contactTitle = cleanSeoTitle(contactData.seoTitle);
 
-export const metadata: Metadata = {
-  title: cleanSeoTitle(contactData.seoTitle),
+export const metadata: Metadata = buildPageMetadata({
+  title: contactTitle,
   description: contactData.metaDescription,
-  keywords: contactData.focusKeywords ? contactData.focusKeywords.split(';').map(k => k.trim()) : [],
-  openGraph: {
-    title: cleanSeoTitle(contactData.seoTitle),
-    description: contactData.metaDescription,
-    url: 'https://crossroadsguttercleaningvictoria.com/contact'
-  }
-};
+  path: '/contact',
+  keywords: contactData.focusKeywords
+    ? contactData.focusKeywords.split(';').map(k => k.trim())
+    : [],
+});
+
+const contactJsonLd = buildWebPageSchema({
+  title: contactTitle,
+  description: contactData.metaDescription,
+  path: '/contact',
+  type: 'ContactPage',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Contact Us', path: '/contact' },
+  ],
+});
 
 export default function ContactPage() {
-  const h1Text = extractH1(contactData.contentHtml, 'Contact Crossroads Gutter Cleaning Victoria');
+  const h1Text = extractH1(
+    contactData.contentHtml,
+    'Contact Crossroads Gutter Cleaning Victoria'
+  );
   const cleanedContent = stripH1(contactData.contentHtml);
 
-  // Bullets verbatim from sheet for Contact
   const contactBullets = [
     'Fast, courtesy estimates within one business day',
-    'Fully insured and trained gutter professionals',
+    'Trained local residential and commercial gutter technicians',
     'Meticulous hand-cleaning process with full ground cleanup',
-    'Convenient seasonal reminder programs'
+    'Convenient seasonal reminder programs for spring and fall',
   ];
 
   return (
     <div className="bg-white">
-      {/* Hero Banner with exact H1 from sheet */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+
+      {/* Hero Banner with exact H1 */}
       <section className="bg-[#081C38] text-white py-14 lg:py-16 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <nav className="flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider">
-            <Link href="/" className="hover:text-white transition">Home</Link>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 mb-4 uppercase tracking-wider"
+          >
+            <Link href="/" className="hover:text-white transition">
+              Home
+            </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
             <span className="text-yellow-400 font-bold">Contact</span>
           </nav>
@@ -52,12 +77,13 @@ export default function ContactPage() {
       {/* Top Map Section matching Image 3 */}
       <section className="relative w-full h-80 sm:h-96 bg-gray-200 overflow-hidden border-b border-gray-200">
         <iframe
-          title="Crossroads Gutter Cleaning Victoria Location"
+          title="Crossroads Gutter Cleaning Victoria Service Area Map"
           src="https://maps.google.com/maps?q=Crossroads+Gutter+Cleaning+Victoria,+Victoria,+TX&t=&z=13&ie=UTF8&iwloc=&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}
           loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
           className="w-full h-full grayscale-[20%] contrast-110"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30 pointer-events-none" />
@@ -77,7 +103,7 @@ export default function ContactPage() {
             </h2>
 
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              Ready to protect your roofline and foundation before the next heavy South Texas rain? The team at Crossroads Gutter Cleaning Victoria is here to deliver dependable, prompt, and ladder-safe service. We provide transparent estimates with zero hidden fees and offer convenient scheduling across Victoria and surrounding Crossroads communities.
+              Ready to protect your roofline and foundation before the next heavy South Texas rain? The team at Crossroads Gutter Cleaning Victoria delivers prompt, ladder-safe service with transparent phone estimates across Victoria and surrounding Crossroads communities.
             </p>
 
             {/* Prominent Call Button Box */}
@@ -96,7 +122,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Column: Vibrant Blue Card (5 cols) matching Image 3 with exact sheet content */}
+          {/* Right Column: Vibrant Blue Card (5 cols) */}
           <div className="lg:col-span-5 bg-[#1363DF] text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
             <div className="space-y-6">
               <span className="text-yellow-300 font-bold text-xs uppercase tracking-wider block">
@@ -104,7 +130,7 @@ export default function ContactPage() {
               </span>
 
               <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-                Why Contact Crossroads Gutter Cleaning?
+                Why Choose Our Victoria Team?
               </h3>
 
               <div className="space-y-3 pt-2">
@@ -162,7 +188,7 @@ export default function ContactPage() {
                     Service Area
                   </span>
                   <span className="text-xs sm:text-sm font-medium">
-                    Victoria, Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and nearby Crossroads areas.
+                    Victoria, Port Lavaca, Cuero, Edna, Goliad, Bloomington, Inez, and Hallettsville, TX.
                   </span>
                 </div>
               </div>
@@ -171,7 +197,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Exact Sheet Content for Contact Page */}
+      {/* Contact Page Content & Local Q&A */}
       <section className="py-16 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div

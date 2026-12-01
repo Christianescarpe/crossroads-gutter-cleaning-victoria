@@ -1,14 +1,27 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Droplets, Shield, Wrench, Layers, AlertTriangle } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  Droplets,
+  Shield,
+  Wrench,
+  Layers,
+  AlertTriangle,
+} from 'lucide-react';
 import pagesData from '@/data/pages.json';
 import { SERVICE_URLS } from '@/lib/data';
 
 const icons = [Sparkles, Droplets, Layers, AlertTriangle, Shield, Wrench];
 
-export default function ServicesGrid() {
-  // Get core services directly from sheet
-  const services = pagesData.filter(p => SERVICE_URLS.includes(p.url)).slice(0, 6);
+export default function ServicesGrid({ currentUrl }: { currentUrl?: string }) {
+  const allServices = pagesData.filter(p => SERVICE_URLS.includes(p.url));
+  const filteredServices = currentUrl
+    ? allServices.filter(p => p.url !== currentUrl)
+    : allServices;
+
+  const primaryServices = filteredServices.slice(0, 6);
+  const additionalServices = filteredServices.slice(6);
 
   return (
     <section className="py-20 lg:py-24 bg-[#F4F7FC]">
@@ -19,13 +32,13 @@ export default function ServicesGrid() {
             Crossroads Gutter Cleaning Victoria
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#081C38] tracking-tight leading-tight">
-            Specialist Gutter & Drainage Services
+            Specialist Gutter &amp; Drainage Services
           </h2>
         </div>
 
-        {/* 3x2 Grid matching Image 1 */}
+        {/* 3x2 Featured Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((s, idx) => {
+          {primaryServices.map((s, idx) => {
             const Icon = icons[idx % icons.length];
             const isFeatured = idx === 0;
 
@@ -41,19 +54,21 @@ export default function ServicesGrid() {
                       <Icon className="w-7 h-7 text-yellow-300" />
                     </div>
                     <h3 className="text-xl font-bold mb-3 tracking-tight">
-                      {s.title}
+                      <Link href={s.url} className="hover:underline">
+                        {s.title}
+                      </Link>
                     </h3>
-                    <p className="text-blue-100 text-sm leading-relaxed mb-6">
+                    <p className="text-blue-50 text-sm leading-relaxed mb-6">
                       {s.metaDescription}
                     </p>
                   </div>
                   <div>
                     <Link
                       href={s.url}
-                      className="inline-flex items-center justify-between w-full bg-[#FDB813] hover:bg-[#E5A30B] text-gray-950 font-bold px-5 py-3 rounded-xl transition shadow"
+                      className="inline-flex items-center justify-between w-full bg-[#FDB813] hover:bg-[#E5A30B] text-gray-950 font-bold px-5 py-3 rounded-xl transition shadow text-sm"
                     >
-                      <span>Read More</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>Explore {s.title}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -72,7 +87,7 @@ export default function ServicesGrid() {
                     <Icon className="w-7 h-7" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-[#081C38] tracking-tight group-hover:text-[#1363DF] transition-colors">
-                    {s.title}
+                    <Link href={s.url}>{s.title}</Link>
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed mb-6">
                     {s.metaDescription}
@@ -81,10 +96,10 @@ export default function ServicesGrid() {
                 <div>
                   <Link
                     href={s.url}
-                    className="inline-flex items-center justify-between w-full bg-[#081C38] hover:bg-[#1363DF] text-white font-bold px-5 py-3 rounded-xl transition shadow"
+                    className="inline-flex items-center justify-between w-full bg-[#081C38] hover:bg-[#1363DF] text-white font-bold px-5 py-3 rounded-xl transition shadow text-sm"
                   >
-                    <span>Read More</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Explore {s.title}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </div>
               </div>
@@ -92,15 +107,26 @@ export default function ServicesGrid() {
           })}
         </div>
 
-        <div className="mt-12 text-center">
-          <Link
-            href="/gutter-cleaning"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#1363DF] hover:text-[#081C38] transition bg-white px-6 py-3 rounded-full shadow border border-gray-200"
-          >
-            <span>View All Gutter Cleaning Services</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        {/* Complete Service Links Bar so all 14 services have direct crawlable internal links */}
+        {additionalServices.length > 0 && (
+          <div className="mt-12 pt-8 border-t border-gray-200/80">
+            <h3 className="text-sm font-bold text-[#081C38] uppercase tracking-wider text-center mb-4">
+              More Victoria Roofline &amp; Gutter Services
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2.5">
+              {additionalServices.map(s => (
+                <Link
+                  key={s.url}
+                  href={s.url}
+                  className="inline-flex items-center gap-1.5 bg-white hover:bg-[#1363DF] text-[#081C38] hover:text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-sm border border-gray-200 transition"
+                >
+                  <span>{s.title}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
